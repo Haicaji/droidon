@@ -1,0 +1,32 @@
+{
+  "os": ["Android"],
+  "languages": ["go"],
+  "features": {
+    "mythic": [
+      "artifacts",
+      "file browser",
+      "file chunking",
+      "process browser",
+      "process responses"
+    ],
+    "custom": [
+      "key exchange",
+      "multiple egress",
+      "killdate",
+      "no apk required",
+      "pure go (no ndk, no cgo)"
+    ]
+  },
+  "payload_output": [
+    "elf"
+  ],
+  "architectures": [
+    "arm64-v8a",
+    "armeabi-v7a",
+    "x86_64"
+  ],
+  "c2": ["http"],
+  "mythic_version": "3.3.1",
+  "agent_version": "0.1.0",
+  "supported_wrappers": []
+}

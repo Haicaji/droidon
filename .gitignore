@@ -1,0 +1,6 @@
+.pi/
+refer/
+# build artifacts
+Payload_Type/*/main
+Payload_Type/*/payload_*
+Payload_Type/*/droidon/agent_code/droidon_*

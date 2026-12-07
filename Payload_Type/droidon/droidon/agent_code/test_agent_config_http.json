@@ -1,0 +1,20 @@
+{
+  "callback_host": "http://10.0.2.2",
+  "callback_port": 80,
+  "killdate": "2027-01-01",
+  "callback_interval": 10,
+  "callback_jitter": 23,
+  "post_uri": "/post",
+  "get_uri": "/",
+  "query_path_name": "q",
+  "encrypted_exchange_check": false,
+  "headers": {
+    "User-Agent": "Mozilla/5.0 (Linux; Android 14)"
+  },
+  "AESPSK": "",
+  "proxy_host": "",
+  "proxy_port": 0,
+  "proxy_user": "",
+  "proxy_pass": "",
+  "proxy_bypass": true
+}
