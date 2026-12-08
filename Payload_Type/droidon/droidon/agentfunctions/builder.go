@@ -59,7 +59,7 @@ var payloadDefinition = agentstructs.PayloadType{
 		},
 		{
 			Name:          "garble",
-			Description:   "Obfuscate the binary with garble (slow, and needs garble in the build image).",
+			Description:   "Obfuscate the binary with garble (slow).",
 			Required:      false,
 			DefaultValue:  false,
 			ParameterType: agentstructs.BUILD_PARAMETER_TYPE_BOOLEAN,
@@ -305,7 +305,8 @@ func build(payloadBuildMsg agentstructs.PayloadBuildMessage) agentstructs.Payloa
 
 	commandExec := []string{"go", "build"}
 	if garble {
-		commandExec = []string{"garble", "-tiny", "-literals", "-debug", "-seed", "random", "build"}
+		// -debug would print the -X flags, AES key included, into the build log.
+		commandExec = []string{"garble", "-tiny", "-literals", "-seed", "random", "build"}
 	}
 	commandExec = append(commandExec,
 		"-tags", strings.Join(tags, ","),
