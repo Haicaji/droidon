@@ -13,11 +13,14 @@ The build page lists it under **Android** only.
 ### Highlighted Agent Features
 
 - Runs from `/data/local/tmp` with `adb shell` (uid 2000), no root required
-- Pure Go build (`CGO_ENABLED=0`), no NDK, no bionic dependency
+- Pure Go build (`CGO_ENABLED=0`), no NDK, no bionic dependency - the agent module has no third-party imports
 - PIE binary with a 64KB `LOAD` alignment, so it also loads on 16KB page kernels (Android 15+)
 - HTTP C2 with optional AES-256-CBC + HMAC-SHA256 and EKE key exchange
 - Multiple egress profiles with failover and killdate
-- File browser, process browser, and file transfer in the Mythic UI
+- Interactive shell over a real pty (`pty`), with job control and ctrl-c
+- Pivoting both ways: `socks` (proxy into the device's network) and `rpfwd` (device-side listener)
+- Port scanning from the device (`portscan`), file browser and process browser
+- Chunked file transfer up and down (`upload` / `download`)
 
 ### Compilation Information
 

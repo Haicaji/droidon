@@ -8,7 +8,12 @@ Parts of the agent and the payload type are derived from [poseidon](https://gith
 
 - `agent_code/pkg/{profiles,responses,tasks,utils}` — protocol handling, task registry, response aggregation, crypto, structure definitions
 - the `agentfunctions/` command definitions and the `build()` flow
-- command implementations: `shell`, `ls`, `cat`, `pwd`, `cd`, `upload`, `download`, `ps`, `ifconfig`, `getuser`, `sleep`, `print_c2`
+- command implementations: `pty` is rewritten on plain `syscall` calls (no upstream `creack/pty`),
+  `rpfwd`, `socks`, `portscan` and `pty` are adapted from upstream (portscan's port-range scanner
+  uses a channel instead of golang.org/x/sync/semaphore, pty uses plain syscalls) (pty rewritten on plain `syscall`); the
+  socks5 protocol handling in `socks` is based on armon/go-socks5 (MIT) via poseidon. The rest are
+  `shell`, `ls`, `cat`, `pwd`, `cd`, `upload`, `download`, `ps`, `ifconfig`, `getuser`, `sleep`,
+  `print_c2`
 
 BSD-3-Clause:
 

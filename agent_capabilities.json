@@ -1,13 +1,21 @@
 {
-  "os": ["Android"],
-  "languages": ["go"],
+  "os": [
+    "Android"
+  ],
+  "languages": [
+    "go"
+  ],
   "features": {
     "mythic": [
       "artifacts",
       "file browser",
       "file chunking",
       "process browser",
-      "process responses"
+      "process responses",
+      "interactive",
+      "rpfwd",
+      "socks",
+      "portscan"
     ],
     "custom": [
       "key exchange",
@@ -25,7 +33,9 @@
     "armeabi-v7a",
     "x86_64"
   ],
-  "c2": ["http"],
+  "c2": [
+    "http"
+  ],
   "mythic_version": "3.3.1",
   "agent_version": "0.1.0",
   "supported_wrappers": []
