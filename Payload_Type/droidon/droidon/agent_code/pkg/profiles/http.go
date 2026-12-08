@@ -197,6 +197,7 @@ func init() {
 	killDateString := fmt.Sprintf("%sT00:00:00.000Z", initialConfig.Killdate)
 	killDateTime, err := time.Parse("2006-01-02T15:04:05.000Z", killDateString)
 	if err != nil {
+		utils.PrintDebug(fmt.Sprintf("invalid killdate %q, exiting: %v\n", initialConfig.Killdate, err))
 		os.Exit(1)
 	}
 	profile := C2HTTP{

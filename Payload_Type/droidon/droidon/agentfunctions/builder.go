@@ -10,6 +10,7 @@ import (
 	"path/filepath"
 	"strconv"
 	"strings"
+	"time"
 
 	agentstructs "github.com/MythicMeta/MythicContainer/agent_structs"
 	"github.com/MythicMeta/MythicContainer/mythicrpc"
@@ -192,6 +193,12 @@ func stampProfile(profile agentstructs.PayloadBuildC2Profile) (string, []string,
 				initialConfig[key] = intVal
 			} else if key == "proxy_bypass" {
 				initialConfig[key] = strings.EqualFold(strVal, "true")
+			} else if key == "killdate" {
+				// The http profile default is "365" (days), which is not a date; refuse to guess one.
+				if _, err := time.Parse("2006-01-02", strVal); err != nil {
+					return "", nil, fmt.Errorf("c2 profile %s: killdate %q is not YYYY-MM-DD, set a kill date in the profile", profile.Name, strVal)
+				}
+				initialConfig[key] = strVal
 			} else {
 				initialConfig[key] = strVal
 			}
